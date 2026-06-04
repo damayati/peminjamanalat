@@ -1,0 +1,55 @@
+APP-PEMINJAMAN-ALAT/
+├── app/
+│   ├── Http/
+│   │   ├── Controllers/
+│   │   │   ├── Admin/
+│   │   │   │   ├── AlatController.php       		# CRUD Alat & Upload Foto
+│   │   │   │   ├── KategoriController.php   		# CRUD Kategori Data
+│   │   │   │   ├── PeminjamanController.php 		# Approval & Update Stok
+│   │   │   │   ├── PengembalianController.php     	# Hitung Denda & Stok Kembali
+│   │   │   │   └── UserController.php       		# CRUD Petugas & Peminjam
+│   │   │   ├── Auth/
+│   │   │   │   └── LoginController.php      		# Logic Login & Logout
+│   │   │   └── Peminjam/
+│   │   │       └── LandingController.php    		# Menampilkan Halaman welcome/depan
+│   │   └── Middleware/
+│   │       └── RoleMiddleware.php           		# Pembatas Hak Akses Admin/Petugas/Peminjam
+│   └── Models/
+│       ├── Alat.php                         		# Relasi ke Kategori & Peminjaman
+│       ├── Kategori.php                     		# Relasi ke Alat
+│       ├── LogActivity.php                  		# Model Catatan Log
+│       ├── Peminjaman.php                   		# Relasi ke User & Alat
+│       ├── Pengembalian.php                 		# Relasi ke Peminjaman
+│       └── User.php                         		# Model Utama Autentikasi & Role
+├── database/
+│   ├── migrations/
+│   │   ├── 2026_01_01_000001_create_users_table.php
+│   │   ├── 2026_01_01_000002_create_kategoris_table.php
+│   │   ├── 2026_01_01_000003_create_alats_table.php
+│   │   ├── 2026_01_01_000004_create_peminjamans_table.php
+│   │   ├── 2026_01_01_000005_create_pengembalians_table.php
+│   │   └── 2026_01_01_000006_create_log_activities_table.php
+│   └── seeders/
+│       └── DatabaseSeeder.php               		# Mengisi Akun Admin Default untuk Penguji
+├── public/
+│   ├── foto_alat/                           		# Folder Penyimpanan Gambar Alat Nyata
+│   └── vendor/
+│       └── adminlte/                        		# Asset CSS/JS AdminLTE (Admin Dashboard)
+├── resources/
+│   └── views/
+│       ├── admin/
+│       │   ├── alat/ (index, create, edit.blade.php)
+│       │   ├── kategori/ (index, create, edit.blade.php)
+│       │   ├── peminjaman/ (index, approval.blade.php)
+│       │   ├── pengembalian/ (index, form.blade.php)
+│       │   └── user/ (index, create, edit.blade.php)
+│       ├── auth/
+│       │   └── login.blade.php              		# Halaman Form Login AdminLTE Style
+│       ├── layouts/
+│       │   └── master.blade.php             		# Template Utama Sidebar & Navbar AdminLTE
+│       ├── peminjam/
+│       │   └── riwayat.blade.php            		# Halaman List Status Pinjaman Siswa
+│       └── welcome.blade.php                		# Halaman Depan Landing Page Pencarian Alat
+├── routes/
+│   └── web.php                              		# Semua Jalur URL dan Grouping Middleware
+└── .env                                     		# Konfigurasi Koneksi Database MySQL
